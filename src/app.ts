@@ -12,7 +12,7 @@ async function init() {
         editor.insert(editor.content.length, ' World');
         editor.insert(editor.content.length, '!');
 
-        // await writeFile(file, editor.content);
+        await writeFile(file, editor.content);
     } catch (err) {
         console.log(err);
     }
