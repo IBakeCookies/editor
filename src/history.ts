@@ -4,35 +4,48 @@ interface Action {
 }
 
 export class History {
-    private actions: Action[] = [];
-
-    constructor() {}
+    private undoStack: Action[][] = [];
+    private redoStack: Action[][] = [];
+    private open: Action[] = [];
 
     addAction(action: Action): void {
-        this.actions.push(action);
+        this.open.push(action);
+        this.redoStack = [];
     }
 
     addFence(): void {
-        //
+        if (this.open.length) {
+            this.undoStack.push(this.open);
+            this.open = [];
+        }
     }
 
     undo(): void {
-        const action = this.actions.pop();
+        this.addFence();
+        const group = this.undoStack.pop();
 
-        if (!action) {
+        if (!group) {
             return;
         }
 
-        action.undo();
+        for (let i = group.length - 1; i >= 0; i--) {
+            group[i].undo();
+        }
+
+        this.redoStack.push(group);
     }
 
     redo(): void {
-        const action = this.actions[this.actions.length - 1];
+        const group = this.redoStack.pop();
 
-        if (!action) {
+        if (!group) {
             return;
         }
 
-        action.redo();
+        for (const action of group) {
+            action.redo();
+        }
+
+        this.undoStack.push(group);
     }
 }

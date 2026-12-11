@@ -14,13 +14,12 @@ export class Editor {
     }
 
     insert(fromPosition: number, input: string): void {
-        this._content.insert(fromPosition, input);
-
-        const toPosition = fromPosition + input.length;
+        const apply = () => this._content.insert(fromPosition, input);
+        apply();
 
         this._history.addAction({
-            undo: () => this._content.remove(fromPosition, toPosition),
-            redo: () => this.insert(toPosition, input),
+            undo: () => this._content.remove(fromPosition, fromPosition + input.length),
+            redo: apply,
         });
     }
 
@@ -29,7 +28,7 @@ export class Editor {
 
         this._history.addAction({
             undo: () => this._content.insert(fromPosition, deleted),
-            redo: () => this.delete(fromPosition, toPosition),
+            redo: () => this._content.remove(fromPosition, toPosition),
         });
 
         return deleted;
