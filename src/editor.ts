@@ -34,6 +34,10 @@ export class Editor {
         return deleted;
     }
 
+    fence(): void {
+        this._history.addFence();
+    }
+
     undo(): void {
         this._history.undo();
     }
