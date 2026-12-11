@@ -10,7 +10,9 @@ async function init() {
         const editor = new Editor(data);
 
         editor.insert(editor.content.length, ' World');
+        editor.fence();
         editor.insert(editor.content.length, '!');
+        editor.fence();
 
         await writeFile(file, editor.content);
     } catch (err) {
